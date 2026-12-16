@@ -26,7 +26,7 @@ class DashboardController extends Controller
         return [
             'projects' => DB::table('projects')->count(),
             'skills' => DB::table('skills')->count(),
-            'certifications' => DB::table('certifications')->count(),
+            'certifications' => DB::table('certificates')->count(),
             'experiences' => DB::table('experiences')->count(),
             'unread' => DB::table('contact_messages')->where('status', 'unread')->count(),
         ];

@@ -10,6 +10,7 @@ class Experience extends Model
         'company',
         'position',
         'location',
+        'period',
         'start_date',
         'end_date',
         'is_current',

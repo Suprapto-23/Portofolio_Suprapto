@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+vendor
+node_modules
+tests
+static-site
+portfolio-src.zip
+export-static.php
+public/hot
+public/storage
+bootstrap/cache/*.php
+storage/logs/*
+storage/framework/views/*

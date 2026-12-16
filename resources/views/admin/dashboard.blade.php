@@ -113,7 +113,9 @@
         <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm lg:col-span-1">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="font-bold text-slate-800 tracking-tight">Pesan Masuk</h2>
+                @if (Route::has('admin.messages.index'))
                 <a href="{{ route('admin.messages.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Lihat Semua →</a>
+                @endif
             </div>
             <ul class="divide-y divide-slate-100">
                 @forelse ($messages as $m)

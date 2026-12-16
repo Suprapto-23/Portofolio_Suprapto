@@ -7,9 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Skill extends Model
 {
+    use \App\Models\Concerns\HasUniqueSlug;
+
     protected $fillable = [
         'skill_category_id',
         'name',
+        'category',
+        'icon_url',
         'slug',
         'logo',
         'icon',

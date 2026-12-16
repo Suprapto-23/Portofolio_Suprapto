@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Project extends Model
 {
+    use \App\Models\Concerns\HasUniqueSlug;
+
     protected $fillable = [
         'title',
         'slug',
@@ -27,6 +29,9 @@ class Project extends Model
         'sort_order',
         'is_featured',
         'is_active',
+        'technologies',
+        'soft_skills',
+        'documentation',
     ];
 
     protected $casts = [

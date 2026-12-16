@@ -80,6 +80,7 @@
                 </a>
 
                 <!-- Training -->
+                @if (Route::has('admin.trainings.index'))
                 <a href="{{ route('admin.trainings.index') }}" title="Training"
                    class="flex items-center gap-3 rounded-xl px-3.5 py-3 transition-all group {{ request()->routeIs('admin.trainings.*') ? 'bg-blue-50 text-blue-700 shadow-sm font-bold border border-blue-100' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold' }}">
                     <svg class="h-5 w-5 flex-shrink-0 {{ request()->routeIs('admin.trainings.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -87,6 +88,7 @@
                     </svg>
                     <span class="sidebar-text whitespace-nowrap text-sm">Training</span>
                 </a>
+                @endif
 
                 <!-- Dokumentasi -->
                 <a href="{{ route('admin.documentations.index') }}" title="Dokumentasi"
@@ -103,6 +105,7 @@
         <div>
             <p class="sidebar-text px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sistem</p>
             <nav class="space-y-1.5">
+                @if (Route::has('admin.messages.index'))
                 <a href="{{ route('admin.messages.index') }}" title="Pesan Masuk"
                    class="flex items-center gap-3 rounded-xl px-3.5 py-3 transition-all group {{ request()->routeIs('admin.messages.*') ? 'bg-blue-50 text-blue-700 shadow-sm font-bold border border-blue-100' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold' }}">
                     <svg class="h-5 w-5 flex-shrink-0 {{ request()->routeIs('admin.messages.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -110,6 +113,7 @@
                     </svg>
                     <span class="sidebar-text whitespace-nowrap text-sm">Pesan Masuk</span>
                 </a>
+                @endif
             </nav>
         </div>
 
