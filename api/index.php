@@ -1,35 +1,31 @@
 <?php
 
-use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-// Buat direktori sementara di /tmp karena filesystem Vercel bersifat read-only
-$directories = [
-    '/tmp/storage/app/public',
-    '/tmp/storage/framework/cache/data',
-    '/tmp/storage/framework/sessions',
-    '/tmp/storage/framework/testing',
-    '/tmp/storage/framework/views',
-    '/tmp/storage/logs',
-    '/tmp/bootstrap/cache',
-];
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
 
-foreach ($directories as $directory) {
-    if (!is_dir($directory)) {
-        mkdir($directory, 0755, true);
+try {
+    foreach ([
+        '/tmp/storage/app/public',
+        '/tmp/storage/framework/cache/data',
+        '/tmp/storage/framework/sessions',
+        '/tmp/storage/framework/views',
+        '/tmp/storage/logs',
+    ] as $dir) {
+        if (!is_dir($dir)) mkdir($dir, 0755, true);
     }
+
+    require __DIR__ . '/../vendor/autoload.php';
+    $app = require_once __DIR__ . '/../bootstrap/app.php';
+    $app->useStoragePath('/tmp/storage');
+    $app->handleRequest(Request::capture());
+} catch (Throwable $e) {
+    http_response_code(500);
+    header('Content-Type: text/plain');
+    echo get_class($e) . ': ' . $e->getMessage() . "\n"
+        . $e->getFile() . ':' . $e->getLine() . "\n\n"
+        . $e->getTraceAsString();
 }
-
-// Muat autoloader Composer
-require __DIR__ . '/../vendor/autoload.php';
-
-// Jalankan aplikasi Laravel 12
-/** @var Application $app */
-$app = require_once __DIR__ . '/../bootstrap/app.php';
-
-// Arahkan storage_path() ke /tmp/storage agar tidak gagal saat menulis cache/view
-$app->useStoragePath('/tmp/storage');
-
-$app->handleRequest(Request::capture());
