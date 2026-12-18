@@ -67,7 +67,7 @@ return [
         'degree' => 'S1 Teknologi Informasi',
         'school' => 'Institut Teknologi dan Sains Nahdlatul Ulama (ITSNU) Pekalongan',
         'period' => '2022 – 2026',
-        'gpa'    => 'IPK 3,76 · Ijazah telah terbit',
+        'gpa'    => 'IPK 3,76.',
         'points' => [
             'Fokus studi pada analisis dan perancangan sistem, basis data, serta pengembangan aplikasi web.',
             'Skripsi: “Implementasi Metode RAD dalam Rancang Bangun Sistem Informasi Manajemen Posyandu (Studi Kasus: Desa Bantarkulon)”, 2026.',
@@ -134,7 +134,7 @@ return [
         [
             // [isi] = data yang belum ada di CV: lokasi, periode, dan tugas humas sebenarnya
             'role'   => 'Anggota KKN · Bidang Humas',
-            'org'    => 'Kuliah Kerja Nyata (KKN) ITSNU Pekalongan · [isi lokasi KKN]',
+            'org'    => 'KKN ITSN Pekalongan · Ds Winduaji, Kec. Paninggaran, Kab. Pekalongan',
             'period' => 'Agustus 2025',
             'points' => [
                 'Mengelola publikasi dan dokumentasi kegiatan KKN melalui media sosial dan kanal informasi.',
